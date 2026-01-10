@@ -145,7 +145,7 @@ const OngoingAnime = () => {
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-opacity z-20 scale-90 group-hover/card:scale-100 duration-300">
                     <PlayCircle
                       size={48}
-                      className="fill-white/20 text-white backdrop-blur-sm rounded-full"
+                      className="fill-white/20 bg-accent backdrop-blur-sm rounded-full"
                     />
                   </div>
 
@@ -158,7 +158,7 @@ const OngoingAnime = () => {
 
                 {/* Content */}
                 <div className="space-y-1">
-                  <h3 className="font-bold text-lg leading-tight group-hover/card:text-green-400 transition-colors truncate">
+                  <h3 className="font-bold text-lg leading-tight group-hover/card:text-accent transition-colors truncate">
                     {movie.title}
                   </h3>
 

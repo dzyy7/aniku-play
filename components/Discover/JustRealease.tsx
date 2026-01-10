@@ -25,10 +25,10 @@ const JustRelease = () => {
           <h2 className="text-3xl font-bold text-text-primary">Just Release</h2>
           
           <div className="flex gap-2">
-            <button className="swiper-prev p-2 rounded-full bg-primary/20 hover:bg-primary text-text-primary transition-colors">
+            <button className="swiper-prev p-2 rounded-full bg-accent/20 hover:bg-accent text-text-primary transition-colors">
               <ChevronLeft size={24} />
             </button>
-            <button className="swiper-next p-2 rounded-full bg-primary/20 hover:bg-primary text-text-primary transition-colors">
+            <button className="swiper-next p-2 rounded-full bg-accent/20 hover:bg-accent text-text-primary transition-colors">
               <ChevronRight size={24} />
             </button>
           </div>
@@ -66,7 +66,7 @@ const JustRelease = () => {
 
                 {/* Hover Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 bg-black/30">
-                  <div className="bg-primary/90 rounded-full p-4 backdrop-blur-sm transform scale-0 group-hover:scale-100 transition-transform duration-300 shadow-xl">
+                  <div className="bg-accent/90 rounded-full p-4 backdrop-blur-sm transform scale-0 group-hover:scale-100 transition-transform duration-300 shadow-xl">
                      <Play size={32} className="text-white ml-1" fill="white" />
                   </div>
                 </div>
@@ -78,7 +78,7 @@ const JustRelease = () => {
 
                 {/* Content Info */}
                 <div className="absolute bottom-0 left-0 w-full p-4 z-10 flex flex-col justify-end">
-                  <h3 className="text-white font-bold text-base leading-snug mb-2 line-clamp-2 drop-shadow-md group-hover:text-primary transition-colors">
+                  <h3 className="text-white font-bold text-base leading-snug mb-2 line-clamp-2 drop-shadow-md group-hover:text-accent transition-colors">
                     {anime.title}
                   </h3>
                   

@@ -135,7 +135,7 @@ const PopularWeek = () => {
                       </div>
 
                       {/* Judul */}
-                      <h3 className="text-white font-bold text-lg leading-tight mb-2 group-hover:text-yellow-400 transition-colors">
+                      <h3 className="text-white font-bold text-lg leading-tight mb-2 group-hover:text-primary transition-colors">
                         {item.title}
                       </h3>
 

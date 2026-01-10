@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Search, X, Menu, Bell } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -18,7 +20,7 @@ const Navbar = () => {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Discover", href: "/Discover" },
-    { name: "Release", href: "#" },
+    { name: "Release", href: "/Release" },
     { name: "AnimeList", href: "#" },
   ];
 
@@ -35,27 +37,37 @@ const Navbar = () => {
         <div className="relative flex items-center h-16">
           {/* LEFT — LOGO */}
           <div className="flex-1 flex items-center">
-              <div className="w-14 h-14 ml-4 md:w-16 md:h-16 flex items-center justify-center">
-                <img 
-                  src="/icon.svg" 
-                  alt="Logo" 
-                  className="absolute w-30 h-30 md:w-36 md:h-36 ml-2 max-w-none transition-transform duration-300 hover:scale-110 drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
-                />
-              </div>
+            <div className="w-14 h-14 ml-4 md:w-16 md:h-16 flex items-center justify-center">
+              <img
+                src="/icon.svg"
+                alt="Logo"
+                className="absolute w-30 h-30 md:w-36 md:h-36 ml-2 max-w-none transition-transform duration-300 hover:scale-110 drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+              />
+            </div>
           </div>
 
           {/* CENTER — NAV LINKS */}
           <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 gap-8">
-            {navLinks.map((link) => (
-              <a
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+
+              return (
+                <a
                   key={link.name}
                   href={link.href}
-                  className="text-sm font-medium text-gray-300 hover:text-white transition-colors relative group"
+                  className={`text-sm font-medium text-gray-300 hover:text-white transition-colors relative group ${
+                    isActive ? "text-white" : "text-gray-300 hover:text-white"
+                  }`}
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all group-hover:w-full"></span>
+                  <span
+                    className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all group-hover:w-full
+            ${isActive ? "w-full" : "w-0 group-hover:w-full"}
+          `}
+                  />
                 </a>
-            ))}
+              );
+            })}
           </div>
 
           {/* RIGHT — ACTIONS */}
